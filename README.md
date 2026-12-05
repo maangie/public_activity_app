@@ -7,12 +7,11 @@
 
 | 項目 | バージョン |
 | --- | --- |
-| Rails | 5.0.3 |
-| データベース | SQLite3 (1.3 系) |
-| アプリケーションサーバー | Puma (3.x) |
-| Bundler | 1.15 系 |
-
-Rails 5.0 系が動く Ruby (2.2.2 以上、2.4 系まで) を使ってください。
+| Ruby | 4.0.10 (`.ruby-version` で指定) |
+| Rails | 8.1.4.1 |
+| データベース | SQLite3 (sqlite3 gem 2.x) |
+| アプリケーションサーバー | Puma |
+| アセット | Propshaft、importmap-rails、Turbo、Stimulus |
 
 ## セットアップ
 
@@ -22,12 +21,13 @@ cd public_activity_app
 bin/setup
 ```
 
-`bin/setup` は gem のインストール、データベースの作成、ログと一時ファイルの削除をまとめて行います。
+`bin/setup` は gem のインストール、データベースの準備、ログと一時ファイルの削除をまとめて行い、最後に開発サーバーを起動します。
+サーバーを起動したくないときは `bin/setup --skip-server` とします。
 
 ## 起動
 
 ```sh
-bin/rails server
+bin/dev
 ```
 
 ブラウザで <http://localhost:3000> を開きます。
@@ -40,3 +40,6 @@ bin/rails server
 | `bin/rails db:migrate` | マイグレーションを実行する |
 | `bin/rails db:seed` | 初期データを投入する |
 | `bin/rails test` | テストを実行する |
+| `bin/rubocop` | RuboCop でコードスタイルを検査する |
+| `bin/brakeman` | Brakeman でセキュリティを検査する |
+| `bin/ci` | CI と同じ検査をまとめて実行する |
